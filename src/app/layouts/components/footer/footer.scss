@@ -14,3 +14,71 @@
   border-top: 1px solid #ffbaba;
 }
 
+.version-easter-egg-trigger {
+  cursor: default;
+  user-select: none;
+}
+
+.fuegos-artificiales-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: hidden;
+  pointer-events: none;
+  background: rgba(8, 12, 30, 0.18);
+}
+
+.mensaje-fiestas {
+  position: absolute;
+  top: 42%;
+  width: 100%;
+  color: #fff;
+  font-size: clamp(2rem, 6vw, 5rem);
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+  animation: aparecer-mensaje 5s ease both;
+}
+
+.particula-fuego {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color);
+  box-shadow: 0 0 10px 2px var(--color);
+  animation: explotar-particula 1.8s ease-out var(--delay) both;
+}
+
+@keyframes explotar-particula {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) translate(0, 0);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1) translate(
+      calc((var(--x) - 50vw) * 0.18),
+      calc((var(--y) - 45vh) * 0.18 + 90px)
+    );
+  }
+}
+
+@keyframes aparecer-mensaje {
+  0%, 15% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  30%, 75% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+  }
+}

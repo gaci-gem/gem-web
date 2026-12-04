@@ -97,3 +97,15 @@ export interface RegistroHoraDia {
   totalHoras: number;
   totalHorasFormateadas: string;
 }
+
+export interface ControlMensualUsuario {
+  usuario: { id: string; nombre: string; apellido: string; usuario: string };
+  diasLaborales: number;
+  diasCargados: number;
+  diasFaltantes: string[];
+  totalMinutos: number;
+  totalHorasFormateadas: string;
+  diasFueraDeCalendario: string[];
+  estado: 'completa' | 'dias-faltantes' | 'sin-carga';
+  cargasPorFecha: string[];
+}

@@ -26,6 +26,7 @@ import { ToastModule } from 'primeng/toast';
 import { ToolbarModule } from 'primeng/toolbar';
 import { HoraCrud } from '../hora-crud/hora-crud';
 import { CompararMesesModal } from '../comparar-meses-modal/comparar-meses-modal';
+import { ControlMensualModal } from '../control-mensual-modal/control-mensual-modal';
 
 @Component({
   selector: 'app-horas',
@@ -227,6 +228,25 @@ export class Horas extends TrabajarCon<RegistroHora> {
     this.consultarRegistros(this.dateRangeFilter?.[0], this.dateRangeFilter?.[1]);
     if (this.dateRangeFilter?.[0] && this.dateRangeFilter?.[1]) this.cargarResumen(this.dateRangeFilter[0], this.dateRangeFilter[1]);
   }
+
+  abrirControlMensual(): void {
+    const fecha = this.dateRangeFilter?.[0] ?? new Date();
+    this.loadingService.show();
+    this.registroHoraService.getControlMensual(fecha.getMonth() + 1, fecha.getFullYear(), this.categoriaFiltro || undefined)
+      .pipe(finalize(() => this.loadingService.hide()))
+      .subscribe({
+        next: control => {
+          this.dialogService.open(ControlMensualModal, {
+            ...modalConfig,
+            header: 'Control mensual de carga de horas',
+            width: 'min(1200px, 96vw)',
+            data: { usuarios: control }
+          });
+        },
+        error: () => this.showError('Error al cargar el control mensual de horas.')
+      });
+  }
+
 
   onPageChange(event: { first?: number; rows?: number }): void {
     this.first = event.first ?? 0;
