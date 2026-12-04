@@ -76,6 +76,13 @@ export class EventoV2ActivityComponent implements OnInit {
   actividadesMostradas: VidaEvento[] = [];
   hayMasDeSieteActividades = false;
 
+  mostrarGorroFestivo(): boolean {
+    const hoy = new Date();
+    const mes = hoy.getMonth();
+    const dia = hoy.getDate();
+    return (mes === 11 && dia >= 18) || (mes === 0 && dia <= 7);
+  }
+
   getCommentAvatar(usuario?: EventoUsuario): string {
     const strategy = usuario?.adicionales?.find(
       (adicional) => adicional.clave === 'fotoPerfil',
