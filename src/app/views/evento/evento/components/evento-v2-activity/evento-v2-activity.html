@@ -99,11 +99,20 @@
               class="d-flex gap-2 align-items-start comment-item"
               [class.pb-3]="!last"
             >
-              <img
-                class="avatar-circle"
-                [src]="getCommentAvatar(item.usuario)"
-                [alt]="item.usuario?.usuario || 'Usuario'"
-              />
+              <span class="avatar-festivo">
+                <img
+                  class="avatar-circle"
+                  [src]="getCommentAvatar(item.usuario)"
+                  [alt]="item.usuario?.usuario || 'Usuario'"
+                />
+                @if (mostrarGorroFestivo()) {
+                  <svg class="gorro-festivo" viewBox="0 0 48 32" aria-hidden="true" style="stroke:#171717;stroke-width:.8;stroke-linejoin:round">
+                    <path d="M7 25C11 15 17 7 27 3c4 6 8 13 14 22H7Z" fill="#d93445"/>
+                    <path d="M7 25h34v5H7z" fill="#fff"/>
+                    <circle cx="28" cy="4" r="4" fill="#fff"/>
+                  </svg>
+                }
+              </span>
 
               <div class="flex-grow-1 border rounded p-2 bg-body-tertiary">
                 <p class="mb-1 small text-body-secondary">

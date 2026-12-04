@@ -26,6 +26,21 @@ import { AvatarSyncService } from '@core/services/avatar-sync.service';
     NgIcon,
   ],
   templateUrl: './user-profile.html',
+  styles: [`
+    .avatar-festivo {
+      position: relative;
+      display: inline-flex;
+    }
+    .gorro-festivo {
+      position: absolute;
+      width: 25px;
+      height: 18px;
+      top: -10px;
+      left: 10px;
+      transform: rotate(20deg);
+      pointer-events: none;
+    }
+  `],
 })
 export class UserProfile implements OnInit, AfterViewInit {
   private router = inject(Router)
@@ -34,6 +49,7 @@ export class UserProfile implements OnInit, AfterViewInit {
   private userStorageService = inject(UserStorageService);
   private cdr = inject(ChangeDetectorRef);
   private avatarSyncService = inject(AvatarSyncService);
+  private readonly forzarGorroFestivo = false;
 
   menuItems: UserDropdownItemType[] = []
   imagenPerfil: Adicional | null = null;
@@ -115,5 +131,13 @@ export class UserProfile implements OnInit, AfterViewInit {
 
   getFotoPerfil(): string {
     return this.fotoPerfil;
+  }
+
+  mostrarGorroFestivo(): boolean {
+    if (this.forzarGorroFestivo) return true;
+    const hoy = new Date();
+    const mes = hoy.getMonth();
+    const dia = hoy.getDate();
+    return (mes === 11 && dia >= 18) || (mes === 0 && dia <= 7);
   }
 }

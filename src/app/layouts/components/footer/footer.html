@@ -1,12 +1,37 @@
 <footer [ngClass]="{ 'footer-test': !isProdBuild }" class="footer text-end p-2 text-gray-500 text-sm">
   @if (versionInfo){
     <ng-container>
-      Versión: {{ versionInfo.version }}
-      @if (isProdBuild) {
-        ({{ versionInfo.commitHash }})
-      } @else {
-        ({{ versionInfo.branch }} | {{ versionInfo.commitHash }})
-      }
+      <span
+        class="version-easter-egg-trigger"
+        role="button"
+        tabindex="0"
+        (click)="registrarClickVersion()"
+        (keydown.enter)="registrarClickVersion()"
+        (keydown.space)="registrarClickVersion(); $event.preventDefault()"
+        title="Versión de la aplicación"
+      >
+        Versión: {{ versionInfo.version }}
+        @if (isProdBuild) {
+          ({{ versionInfo.commitHash }})
+        } @else {
+          ({{ versionInfo.branch }} | {{ versionInfo.commitHash }})
+        }
+      </span>
     </ng-container>
   }
 </footer>
+
+@if (mostrarFuegosArtificiales) {
+  <div class="fuegos-artificiales-overlay" role="status" aria-live="polite">
+    <div class="mensaje-fiestas">¡Felices fiestas!</div>
+    @for (particula of particulas; track $index) {
+      <span
+        class="particula-fuego"
+        [style.--x]="particula.x + 'vw'"
+        [style.--y]="particula.y + 'vh'"
+        [style.--delay]="particula.delay + 'ms'"
+        [style.--color]="particula.color"
+      ></span>
+    }
+  </div>
+}

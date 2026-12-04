@@ -4,12 +4,21 @@
       ngbDropdownToggle
       class="topbar-link dropdown-toggle drop-arrow-none px-2"
     >
-      <img
-        [src]="getFotoPerfil()"
-        width="32"
-        class="rounded-circle d-flex"
-        alt="user-image"
-      />
+      <span class="avatar-festivo">
+        <img
+          [src]="getFotoPerfil()"
+          width="32"
+          class="rounded-circle d-flex"
+          alt="user-image"
+        />
+        @if (mostrarGorroFestivo()) {
+          <svg class="gorro-festivo" viewBox="0 0 48 32" aria-hidden="true" style="stroke:#171717;stroke-width:.8;stroke-linejoin:round">
+            <path d="M7 25C11 15 17 7 27 3c4 6 8 13 14 22H7Z" fill="#d93445"/>
+            <path d="M7 25h34v5H7z" fill="#fff"/>
+            <circle cx="28" cy="4" r="4" fill="#fff"/>
+          </svg>
+        }
+      </span>
     </button>
     <div ngbDropdownMenu class="dropdown-menu dropdown-menu-end">
       @for (item of menuItems; track i; let i = $index) {

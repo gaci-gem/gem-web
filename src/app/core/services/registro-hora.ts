@@ -1,7 +1,7 @@
 import { environment } from '@/environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Categoria, Hora, HorasPorCategoriaResponse, RegistroHora, UsuarioHorasGenerales } from '@core/interfaces/registro-hora';
+import { Categoria, ControlMensualUsuario, Hora, HorasPorCategoriaResponse, RegistroHora, UsuarioHorasGenerales } from '@core/interfaces/registro-hora';
 import { Page, PaginatedResponse } from '@core/interfaces/paginated-response';
 import { extractData } from '@core/operators/extract-data.operator';
 import { map, Observable } from 'rxjs';
@@ -63,6 +63,13 @@ export class RegistroHoraService {
   getHorasGenerales(desde: Date, hasta: Date, categoriaCodigo?: string): Observable<UsuarioHorasGenerales[]> {
     return this.http.get<UsuarioHorasGenerales[]>(
       `${this.URL_COMPLETA}/usuario/usuario/horasGenerales?desde=${desde.toISOString()}&hasta=${hasta.toISOString()}${categoriaCodigo ? `&categoriaCodigo=${encodeURIComponent(categoriaCodigo)}` : ''}`
+    );
+  }
+
+  getControlMensual(mes: number, anio: number, categoriaCodigo?: string): Observable<ControlMensualUsuario[]> {
+    const categoria = categoriaCodigo ? `&categoriaCodigo=${encodeURIComponent(categoriaCodigo)}` : '';
+    return this.http.get<ControlMensualUsuario[]>(
+      `${this.URL_COMPLETA}/registro-hora/control-mensual?mes=${mes}&anio=${anio}${categoria}`
     );
   }
 

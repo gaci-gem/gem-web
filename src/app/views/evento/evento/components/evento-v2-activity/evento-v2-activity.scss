@@ -22,6 +22,22 @@
   flex-shrink: 0;
 }
 
+.avatar-festivo {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.gorro-festivo {
+  position: absolute;
+  width: 25px;
+  height: 18px;
+  top: -10px;
+  left: 10px;
+  transform: rotate(20deg);
+  pointer-events: none;
+}
+
 .comment-item {
   margin-bottom: 0.25rem;
 }

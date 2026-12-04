@@ -7,7 +7,7 @@
                 <div card-body>
                     <p-toolbar styleClass="mb-2 gap-2">
                         <ng-template #start><app-filtro-presets [presets]="presets()" [selectedPresetId]="selectedPresetId" (selectedPresetIdChange)="selectedPresetId = $event" (apply)="applyPreset($event)" (save)="savePreset($event.name)" (remove)="removePreset($event)" (setDefault)="setPresetDefault($event)" (clearFilters)="clear(dt)" /></ng-template>
-                        <ng-template #end><p-button label="Comparar meses" icon="pi pi-chart-bar" severity="secondary" [outlined]="true" (onClick)="abrirComparativaMeses()" /><app-control-trabajar-con [mostrarNuevo]="false" (plantilla)="getPlantilla()" (exportarExcel)="exportarExcel()" (importar)="importarExcel($event)"></app-control-trabajar-con></ng-template>
+                        <ng-template #end><p-button label="Control mensual" icon="pi pi-calendar" severity="info" [outlined]="true" (onClick)="abrirControlMensual()" /><p-button label="Comparar meses" icon="pi pi-chart-bar" severity="secondary" [outlined]="true" (onClick)="abrirComparativaMeses()" /><app-control-trabajar-con [mostrarNuevo]="false" (plantilla)="getPlantilla()" (exportarExcel)="exportarExcel()" (importar)="importarExcel($event)"></app-control-trabajar-con></ng-template>
                     </p-toolbar>
                     <div class="app-filter-row d-flex align-items-center gap-3 mb-1 mt-1 flex-wrap">
                         <span class="p-input-icon-left"><i class="pi pi-search"></i><input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Buscar..." /></span>
